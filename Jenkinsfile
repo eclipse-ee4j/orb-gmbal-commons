@@ -32,7 +32,7 @@ pipeline {
   stages {
     stage('build') {
       steps {
-        sh 'mvn -Pstaging,dash-licenses clean install'
+        sh './mvnw -Pdash-licenses clean install'
         junit testResults: '**/target/surefire-reports/*.xml', allowEmptyResults: true
         archiveArtifacts artifacts: 'dash-summary.txt'
       }
